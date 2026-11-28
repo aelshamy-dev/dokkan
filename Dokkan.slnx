@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Dokkan.Api/Dokkan.Api.csproj" />
+    <Project Path="src/Dokkan.Application/Dokkan.Application.csproj" />
+    <Project Path="src/Dokkan.Domain/Dokkan.Domain.csproj" />
+    <Project Path="src/Dokkan.Infrastructure/Dokkan.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Dokkan.Api.IntegrationTests/Dokkan.Api.IntegrationTests.csproj" />
+    <Project Path="tests/Dokkan.Application.UnitTests/Dokkan.Application.UnitTests.csproj" />
+    <Project Path="tests/Dokkan.Domain.UnitTests/Dokkan.Domain.UnitTests.csproj" />
+  </Folder>
+</Solution>

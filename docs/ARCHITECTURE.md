@@ -1,11 +1,10 @@
-# Dokkan: Solution Structure (proposal, pending approval)
+# Dokkan: Solution Structure (approved 2026-11-28)
 
 ## Repository layout
 ```
 dokkan/
 ├─ Dokkan.slnx                       # .NET 10 solution (new XML format, VS 2026)
 ├─ Directory.Build.props             # net10.0, Nullable, TreatWarningsAsErrors, LangVersion
-├─ Directory.Packages.props          # Central package management (one version per package)
 ├─ global.json                       # pin .NET 10 SDK
 ├─ docker-compose.yml                # optional SQL Server 2022 container (local SQL also works)
 ├─ .github/workflows/ci.yml          # build + test API, build + test Angular
@@ -29,8 +28,8 @@ dokkan/
 │  │   ├─ Jobs/         Hangfire setup
 │  │   └─ Documents/    Excel (ClosedXML), PDF (QuestPDF)  # added in their modules
 │  └─ Dokkan.Api/                    # depends on Application + Infrastructure
-│      ├─ Endpoints/ or Controllers/  thin, one per module
-│      ├─ Middleware/   exception -> ProblemDetails, tenant resolution from JWT
+│      ├─ Controllers/  thin, one per module; Filters/ (exceptions, [RequireFeature])
+│      ├─ Services/     CurrentUser (tenant + user from JWT), Policies
 │      └─ Program.cs    Serilog, OpenAPI + Scalar UI, CORS for Angular, health checks
 ├─ web/dokkan-web/                   # Angular (latest stable via `ng new`), standalone, Material, RTL
 │  └─ src/app/ core/ (auth, interceptors, guards, i18n), shared/, features/<module>/, layout/
@@ -44,8 +43,8 @@ dokkan/
 | Topic | Decision | Why |
 |---|---|---|
 | Starter | Hand-rolled, same layering as Jason Taylor template | Template pulls Aspire/extra infra; we keep it lean |
-| Mediator | No MediatR, no AutoMapper | Both went commercial-licensed in 2025; plain handlers + manual mapping |
-| API style | Minimal API endpoint groups per module | Less ceremony, good OpenAPI support in .NET 10 |
+| Application layer | Application services per module (`IProductService` + `ProductService`), no MediatR, no AutoMapper | Chosen by Ahmed: most familiar; MediatR/AutoMapper went commercial in 2025 |
+| API style | Classic controllers, thin | Familiar; controllers only call application services |
 | Docs UI | Built-in OpenAPI + Scalar | Swashbuckle no longer default in .NET 9+ |
 | Primary keys | `int` identity (`long` for StockMovements, Payments, Allocations) | Simple, fast on SQL Server; tenant filter prevents cross-tenant reads |
 | Multi-tenancy | `TenantId` on every tenant row, EF global query filter + SaveChanges interceptor stamps TenantId | One DB, shared schema |
@@ -56,11 +55,8 @@ dokkan/
 | Concurrency | `rowversion` on Products, Sales, Installments | Stock and payment races |
 | Numbering | `TenantSequences` table (SaleNo, ReceiptNo) with `UPDLOCK` | Gap-free per tenant |
 | Soft delete | Master data only (Products, Customers, Categories, Plans) | Sales are cancelled, payments voided, never deleted |
-| i18n | Angular built-in runtime translations (ngx-translate or Transloco), `dir="rtl"` toggle | Arabic default |
+| i18n | Transloco, JSON files in `public/i18n`, CDK `[dir]` + `<html dir>` toggle | Arabic (RTL) default, English toggle |
 | Config | appsettings.json + appsettings.Development.json + env vars / user-secrets | No secrets in git |
 
 ## Local run
-1. `docker compose up -d` (or use local SQL Server, change connection string)
-2. `dotnet ef database update -p src/Dokkan.Infrastructure -s src/Dokkan.Api`
-3. `dotnet run --project src/Dokkan.Api`  -> https://localhost:5001/scalar
-4. `cd web/dokkan-web && npm i && npm start` -> http://localhost:4200
+See the README.
