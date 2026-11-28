@@ -1,6 +1,7 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
+    <UserSecretsId>55813c76-2aa5-4177-b686-5cb8112392ad</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

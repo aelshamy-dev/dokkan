@@ -1,0 +1,17 @@
+# Optional: SQL Server in Docker. Skip this if you use your local SQL Server instance.
+# Then point the API at it:
+#   dotnet user-secrets --project src/Dokkan.Api set "ConnectionStrings:DefaultConnection" \
+#     "Server=localhost,1433;Database=Dokkan;User Id=sa;Password=Dokkan_Dev_123!;TrustServerCertificate=True;MultipleActiveResultSets=true"
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Dokkan_Dev_123!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - dokkan-sql:/var/opt/mssql
+
+volumes:
+  dokkan-sql:
