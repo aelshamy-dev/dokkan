@@ -1,9 +1,9 @@
 import { Component, input } from '@angular/core';
 
 /**
- * The Dokkan logo (Docs/logos, sheet 04b): a paid receipt with a check badge, plus the wordmark.
- * - layout "horizontal": mark · دكان | dokkan (toolbar)
- * - layout "stacked": mark over دكان over dokkan (sign-in pages)
+ * The Daftar Qest logo (Docs/logos, sheet 04b): a paid receipt with a check badge, plus the wordmark.
+ * - layout "horizontal": mark · دفتر قسط | daftar qest (toolbar)
+ * - layout "stacked": mark over دفتر قسط over daftar qest (sign-in pages)
  * - layout "mark": the receipt alone
  * Use inverse on indigo backgrounds (white receipt, indigo ring).
  */
@@ -12,16 +12,16 @@ import { Component, input } from '@angular/core';
   template: `
     <img class="mark" [src]="inverse() ? 'brand/logo-mark-inverse.svg' : 'brand/logo-mark.svg'" [style.height.px]="size()" alt="" />
     @if (layout() !== 'mark') {
-      <span class="ar" lang="ar">دكان</span>
+      <span class="ar" lang="ar">دفتر قسط</span>
       @if (layout() === 'horizontal') { <span class="sep" aria-hidden="true"></span> }
-      <span class="en" lang="en">dokkan</span>
+      <span class="en" lang="en">daftar qest</span>
     }
   `,
   host: {
     '[class]': "'logo ' + layout()",
     '[class.inverse]': 'inverse()',
     role: 'img',
-    'aria-label': 'دكان dokkan',
+    'aria-label': 'دفتر قسط daftar qest',
     '[style.--logo-size.px]': 'size()',
   },
   styles: `

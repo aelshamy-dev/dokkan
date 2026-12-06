@@ -245,7 +245,7 @@ public sealed partial class SubscriptionService(IAppDbContext db, ICurrentUser c
         var proof = sub.PaymentProofPath is null ? "من غير صورة تحويل" : "ومعاه صورة التحويل";
         await email.SendAsync(
             to,
-            $"دكان: تأكيد اشتراك من {tenant}",
+            $"دفتر قسط: تأكيد اشتراك من {tenant}",
             $"<p dir=\"rtl\"><b>{WebUtility.HtmlEncode(tenant)}</b> أكّد اشتراك {WebUtility.HtmlEncode(quote.TierNameAr)} ({total}) {proof}. مستني المراجعة والتفعيل.</p>",
             ct);
     }

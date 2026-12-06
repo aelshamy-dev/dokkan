@@ -189,7 +189,7 @@ public sealed class FeedbackService(
         var kind = feedback.Type == FeedbackType.Complaint ? "شكوى" : "اقتراح";
         await email.SendAsync(
             to,
-            $"دكان: {kind} جديدة من {tenant}",
+            $"دفتر قسط: {kind} جديدة من {tenant}",
             $"<p dir=\"rtl\"><b>{WebUtility.HtmlEncode(tenant)}</b> ({kind} #{feedback.Id})</p><p dir=\"rtl\">{WebUtility.HtmlEncode(feedback.Description)}</p>",
             ct);
     }

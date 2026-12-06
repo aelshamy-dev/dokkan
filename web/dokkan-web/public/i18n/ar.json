@@ -1,5 +1,5 @@
 {
-  "app": { "name": "دكان", "language": "English", "logout": "تسجيل الخروج", "menu": "القائمة" },
+  "app": { "name": "دفتر قسط", "language": "English", "logout": "تسجيل الخروج", "menu": "القائمة" },
   "nav": {
     "dashboard": "الرئيسية",
     "collections": "التحصيل",

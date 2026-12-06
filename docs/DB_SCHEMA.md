@@ -1,4 +1,4 @@
-# Dokkan: MVP Database Schema (approved 2026-11-28)
+# Daftar Qest (دفتر قسط): MVP Database Schema (approved 2026-11-28)
 
 > Migration `InitialFoundation` creates sections A and B (platform, identity, tenancy); migration `Modules` creates sections C to F.
 >

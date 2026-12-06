@@ -1,4 +1,8 @@
-# Dokkan
+# Daftar Qest (دفتر قسط)
+
+A record-keeping tool for small Egyptian merchants: it records sales and installments, it never holds customer money or grants credit.
+
+> Product name: **Daftar Qest / دفتر قسط** (formerly the working name "Dokkan"). Code names (`Dokkan.*` projects and namespaces, `web/dokkan-web`, the `Dokkan` database) are unchanged on purpose.
 
 Multi-tenant SaaS for small Egyptian merchants: sell for cash or on installments, track stock, collect installments, see profit.
 

@@ -1,4 +1,6 @@
-# Dokkan: Solution Structure (approved 2026-11-28)
+# Daftar Qest (دفتر قسط): Solution Structure (approved 2026-11-28)
+
+> Product name: Daftar Qest / دفتر قسط. The code name `Dokkan` stays in solution, project, namespace, folder and database names until the repo is renamed.
 
 ## Repository layout
 ```
