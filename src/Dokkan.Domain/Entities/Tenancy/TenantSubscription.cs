@@ -32,5 +32,9 @@ public class TenantSubscription : TenantEntity
     public string? ActivatedByUserId { get; set; }
     public string? Notes { get; set; }
 
+    /// <summary>Screenshot of the merchant's bank/wallet transfer, checked by the platform admin before activation.</summary>
+    public string? PaymentProofPath { get; set; }
+    public DateTime? PaymentProofUploadedAt { get; set; }
+
     public List<TenantSubscriptionLine> Lines { get; set; } = [];
 }

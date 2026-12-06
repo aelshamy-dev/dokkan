@@ -1,8 +1,15 @@
 :host {
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: 24px;
   min-height: 100vh;
   padding: 16px;
+  box-sizing: border-box;
+  // A soft wash of the logo colours behind the card.
+  background:
+    radial-gradient(60rem 30rem at 50% -10%, color-mix(in srgb, var(--brand-sky) 28%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--brand-indigo) 6%, #fff), var(--mat-sys-surface-container-lowest));
 }
 
 mat-card {

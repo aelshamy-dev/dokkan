@@ -7,16 +7,18 @@ import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AuthService } from '../../core/auth/auth.service';
+import { Logo } from '../../shared/logo';
 import { LanguageService } from '../../core/i18n/language.service';
 
 @Component({
   selector: 'app-login-page',
-  imports: [ReactiveFormsModule, RouterLink, MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule, TranslocoPipe],
+  imports: [ReactiveFormsModule, RouterLink, MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule, TranslocoPipe, Logo],
   template: `
     <button mat-button class="lang" (click)="language.toggle()">{{ 'app.language' | transloco }}</button>
+    <app-logo layout="stacked" [size]="72" />
     <mat-card appearance="outlined">
       <mat-card-header>
-        <mat-card-title>{{ 'app.name' | transloco }} · {{ 'auth.login' | transloco }}</mat-card-title>
+        <mat-card-title>{{ 'auth.login' | transloco }}</mat-card-title>
       </mat-card-header>
       <mat-card-content>
         <form [formGroup]="form" (ngSubmit)="submit()">
@@ -59,7 +61,7 @@ export class LoginPage {
     this.busy.set(true);
     this.failed.set(false);
     this.auth.login(this.form.getRawValue()).subscribe({
-      next: () => void this.router.navigate(['/']),
+      next: () => void this.router.navigate([this.auth.isPlatformAdmin() ? '/admin' : '/']),
       error: () => {
         this.failed.set(true);
         this.busy.set(false);

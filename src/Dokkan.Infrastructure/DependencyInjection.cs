@@ -1,5 +1,8 @@
 using Dokkan.Application.Auth;
 using Dokkan.Application.Common.Interfaces;
+using Dokkan.Application.Imports;
+using Dokkan.Infrastructure.Documents;
+using Dokkan.Infrastructure.Jobs;
 using Dokkan.Infrastructure.Email;
 using Dokkan.Infrastructure.Identity;
 using Dokkan.Infrastructure.Persistence;
@@ -33,6 +36,7 @@ public static class DependencyInjection
             {
                 sql.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName);
                 sql.EnableRetryOnFailure();
+                sql.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery);
             });
             options.AddInterceptors(sp.GetServices<ISaveChangesInterceptor>());
         });
@@ -54,11 +58,23 @@ public static class DependencyInjection
             .AddEntityFrameworkStores<AppDbContext>();
         services.AddScoped<JwtTokenService>();
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IUserManagementService, UserManagementService>();
 
         // Files and email
         services.Configure<FileStorageOptions>(configuration.GetSection(FileStorageOptions.SectionName));
         services.AddSingleton<IFileStorage, LocalFileStorage>();
-        services.AddSingleton<IEmailSender, LoggingEmailSender>();
+        services.Configure<SmtpOptions>(configuration.GetSection(SmtpOptions.SectionName));
+        if (string.IsNullOrWhiteSpace(configuration[$"{SmtpOptions.SectionName}:Host"]))
+        {
+            services.AddSingleton<IEmailSender, LoggingEmailSender>();
+        }
+        else
+        {
+            services.AddSingleton<IEmailSender, SmtpEmailSender>();
+        }
+
+        // Excel import/export
+        services.AddSingleton<IExcelService, ExcelService>();
 
         // Background jobs (used by Excel import). Can be switched off with Hangfire:Enabled=false.
         if (configuration.GetValue("Hangfire:Enabled", true))
@@ -69,6 +85,11 @@ public static class DependencyInjection
                 .UseRecommendedSerializerSettings()
                 .UseSqlServerStorage(connectionString));
             services.AddHangfireServer();
+            services.AddScoped<IBackgroundJobs, HangfireBackgroundJobs>();
+        }
+        else
+        {
+            services.AddSingleton<IBackgroundJobs, NoBackgroundJobs>();
         }
 
         return services;

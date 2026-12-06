@@ -48,6 +48,7 @@ public sealed class TenantSubscriptionConfiguration : IEntityTypeConfiguration<T
         b.Property(x => x.ConfirmedByUserId).HasMaxLength(450);
         b.Property(x => x.ActivatedByUserId).HasMaxLength(450);
         b.Property(x => x.Notes).HasMaxLength(1000);
+        b.Property(x => x.PaymentProofPath).HasMaxLength(300);
         b.HasMany(x => x.Lines).WithOne().HasForeignKey(x => x.TenantSubscriptionId).OnDelete(DeleteBehavior.Cascade);
     }
 }

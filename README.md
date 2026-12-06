@@ -22,12 +22,14 @@ dotnet user-secrets --project src/Dokkan.Api set "ConnectionStrings:DefaultConne
 (`admin@dokkan.local` / `Admin12345`, from `appsettings.Development.json`).
 
 ```powershell
-dotnet run --project src/Dokkan.Api --launch-profile https
+dotnet run --project src/Dokkan.Api --launch-profile http
 ```
 
-- API docs (Scalar): https://localhost:5001/scalar
-- Health: https://localhost:5001/health
-- Hangfire dashboard: https://localhost:5001/hangfire
+- API docs (Scalar): http://localhost:5000/scalar
+- Health: http://localhost:5000/health
+- Hangfire dashboard: http://localhost:5000/hangfire
+
+(The `https` profile also listens on http://localhost:5000, so either works with the web app.)
 
 In VS 2026: open `Dokkan.slnx`, set `Dokkan.Api` as startup project, press F5.
 
@@ -40,12 +42,20 @@ npm start
 ```
 
 Open http://localhost:4200, create an account (this creates a tenant + Owner on a trial), and you land on the dashboard.
-`/api` calls are proxied to https://localhost:5001 (`proxy.conf.json`), so no CORS setup is needed in development.
+`/api` calls are proxied to http://localhost:5000 (`proxy.conf.json`), so no CORS setup is needed in development.
+HTTPS redirection is off in Development for the same reason.
+
+Platform admin: log in as `admin@dokkan.local` / `Admin12345` to reach `/admin`:
+overview of subscriptions and revenue, the shops list (filter by trial / awaiting activation / ending soon / over limit /
+expired, activate subscriptions), pricing (tier prices and limits, add-on prices, bundle discounts, platform settings;
+every price change is a new dated row, never retroactive) and complaints.
 
 **4. Tests.**
 
 ```powershell
-dotnet test                       # all .NET tests; integration tests need Docker Desktop running
+dotnet test                       # all .NET tests; integration tests start SQL Server in Docker
+# No Docker? Point the integration tests at any SQL Server (a fresh DokkanTests_xxx database is created and dropped):
+$env:DOKKAN_TEST_CONNECTION = "Server=.\SQLEXPRESS;Trusted_Connection=True;TrustServerCertificate=True"; dotnet test
 cd web/dokkan-web; npx ng test    # Angular unit tests (Vitest)
 ```
 
@@ -60,7 +70,8 @@ Everything is in `appsettings.json` and can be overridden by environment variabl
 | `Jwt:AccessTokenMinutes`, `Jwt:RefreshTokenDays` | Token lifetimes | 15 min / 14 days |
 | `Database:MigrateOnStartup` | Apply EF migrations at startup | `true` in Development only |
 | `Seed:PlatformAdmin:Email/Password` | Creates the platform admin if missing | |
-| `Hangfire:Enabled` | Background jobs (Excel import) | |
+| `Hangfire:Enabled` | Background jobs (Excel import) | Files over 200 KB validate, and batches over 1,000 rows commit, in the background |
+| `Smtp:Host`, `Port`, `UserName`, `Password`, `From`, `EnableSsl` | Email to the platform admin on new complaints | Empty host = emails only go to the log. The address is `PlatformSettings.AdminEmail` |
 | `FileStorage:LocalRoot` | Local file folder | Azure Blob later behind `IFileStorage` |
 | `Cors:AllowedOrigins` | Allowed web origins | Only needed when not using the dev proxy |
 
@@ -132,3 +143,28 @@ web/dokkan-web/src/app/
 ```
 
 Arabic (RTL) is the default; the toolbar button switches to English (LTR) and remembers the choice.
+
+## Modules (MVP)
+
+| Module | API | Web |
+|---|---|---|
+| Products, categories, images | `/api/products`, `/api/categories`, `/api/files/products/...` (public image URLs) | `/products` |
+| Customers + guarantor | `/api/customers` | `/customers`, `/customers/:id` |
+| Installment engine | `Dokkan.Domain/Services/InstallmentEngine.cs`, `RebateCalculator.cs`, `PaymentAllocator.cs` | |
+| Calculator (estimate) | `POST /api/calculator/quote` | `/calculator` (print estimate, convert to sale) |
+| Saved plans (templates) | `/api/installment-plans` | `/settings/plans` |
+| Sale / contract / cancel | `/api/sales`, `/api/sales/{id}/cancel` | `/sales/new`, `/sales/:id` |
+| Legacy contracts | `POST /api/sales/legacy` | `/sales/legacy` |
+| Payments, early settlement, void, receipt | `/api/payments` | collect/settle dialogs, `/payments`, `/collections` |
+| Dashboard + usage meter | `/api/dashboard` | `/` |
+| Excel import | `/api/imports` | `/imports` |
+| Inventory add-on | `/api/inventory` (`[RequireFeature(Inventory)]`) | `/inventory`, `/settings/inventory` |
+| Profit & Reports add-on | `/api/reports` (Owner + `[RequireFeature(ProfitReports)]`) | `/reports/profit`, `/reports/transactions` |
+| Subscription & pricing | `/api/subscription` (pricing is public), `/api/admin/subscriptions/{id}/activate` | `/pricing`, `/settings/subscription`, `/admin/tenants` |
+| Staff users | `/api/users` (Owner) | `/settings/users` |
+| Complaints & suggestions | `/api/feedback`, `/api/admin/feedback` | toolbar button, `/feedback`, `/admin/feedback` |
+
+Shared web pieces live in `src/app/shared/` (money/day pipes, terms form, quote view, pickers, payment and confirm dialogs).
+
+Printing (contract, receipt, estimate) opens a print view in a new tab (`/print/...`); the browser's "Save as PDF"
+gives the PDF. This keeps Arabic shaping and RTL exact without a server-side PDF library.

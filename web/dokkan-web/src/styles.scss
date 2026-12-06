@@ -1,39 +1,339 @@
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
+// Angular Material 3 theme + the app's shared layout classes (kept here so component styles stay small).
+// Colours come from the logo (Docs/logos, sheet 04b): indigo #3730A3 and light blue #7DD3FC.
 @use '@angular/material' as mat;
+@use './theme-colors' as brand;
+
+:root {
+  --brand-indigo: #3730a3;
+  --brand-sky: #7dd3fc;
+}
 
 html {
   height: 100%;
   @include mat.theme(
     (
       color: (
-        primary: mat.$cyan-palette,
-        tertiary: mat.$orange-palette,
+        primary: brand.$primary-palette,
+        tertiary: brand.$tertiary-palette,
       ),
-      typography: (plain-family: 'Cairo, Roboto, sans-serif', brand-family: 'Cairo, Roboto, sans-serif'),
-      density: 0,
+      typography: (plain-family: 'Readex Pro, Roboto, sans-serif', brand-family: 'Readex Pro, Roboto, sans-serif'),
+      density: -1,
+    )
+  );
+  // The generated palette puts primary at #544FC0; keep it on the exact logo indigo.
+  @include mat.theme-overrides(
+    (
+      primary: var(--brand-indigo),
     )
   );
 }
 
 body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
   color-scheme: light;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
+  background-color: var(--mat-sys-surface-container-lowest);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
   margin: 0;
   height: 100%;
 }
-/* You can add global styles to this file, and also import other style files */
+
+a {
+  color: var(--mat-sys-primary);
+}
+
+h1 {
+  font: var(--mat-sys-headline-small);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+// ---- Page layout ----
+.page-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.page-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+mat-card + mat-card,
+mat-card + .cards,
+.cards + mat-card,
+.banner + mat-card,
+.banner + .cards,
+.split + mat-card,
+mat-card + .split,
+app-feedback-thread + app-feedback-thread {
+  margin-top: 16px;
+}
+
+app-feedback-thread {
+  display: block;
+}
+
+// Inside a grid the gap does the spacing.
+.cards > mat-card {
+  margin-top: 0;
+}
+
+mat-card {
+  padding: 8px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+
+  span {
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  b {
+    font-size: 1.45rem;
+  }
+
+  small {
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  &.warn b {
+    color: var(--mat-sys-error);
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--mat-sys-surface-container);
+
+  span {
+    font-size: 0.85rem;
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  b {
+    font-size: 1.1rem;
+  }
+
+  &.accent {
+    background: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+  }
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background: #fff7e6;
+  color: #7a4b00;
+
+  &.error {
+    background: var(--mat-sys-error-container);
+    color: var(--mat-sys-on-error-container);
+  }
+}
+
+// ---- Forms ----
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  column-gap: 12px;
+  row-gap: 12px; // room for hints under fields
+  align-items: start;
+
+  .span2 {
+    grid-column: span 2;
+  }
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.full {
+  width: 100%;
+}
+
+// ---- Tables ----
+.table-wrap {
+  overflow-x: auto;
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 8px 10px;
+    text-align: start;
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+    white-space: nowrap;
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--mat-sys-on-surface-variant);
+    background: var(--mat-sys-surface-container-low);
+  }
+
+  tr.clickable {
+    cursor: pointer;
+
+    &:hover td {
+      background: var(--mat-sys-surface-container);
+    }
+  }
+
+  td.actions {
+    text-align: end;
+  }
+}
+
+.empty {
+  text-align: center;
+  padding: 24px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+// ---- Bits ----
+.muted {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.error {
+  color: var(--mat-sys-error);
+}
+
+.pre {
+  white-space: pre-wrap;
+}
+
+dl.info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 8px;
+
+  dt {
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--mat-sys-surface-container-high);
+  color: var(--mat-sys-on-surface);
+}
+
+.s-Active,
+.i-Partial,
+.fb-InProgress,
+.imp-Validating,
+.imp-Committing {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.s-Completed,
+.s-Settled,
+.i-Paid,
+.i-Settled,
+.fb-Resolved,
+.imp-Committed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.s-Cancelled,
+.fb-New,
+.imp-Failed {
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.imp-Validated {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+button.danger {
+  --mat-button-filled-container-color: var(--mat-sys-error);
+  --mat-button-filled-label-text-color: var(--mat-sys-on-error);
+}
+
+.snack-error {
+  --mat-snack-bar-container-color: var(--mat-sys-error);
+  --mat-snack-bar-supporting-text-color: var(--mat-sys-on-error);
+  --mat-snack-bar-button-color: var(--mat-sys-on-error);
+}
+
+@media (max-width: 599px) {
+  .hide-sm {
+    display: none;
+  }
+
+  .grid .span2 {
+    grid-column: auto;
+  }
+}

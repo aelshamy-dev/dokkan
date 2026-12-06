@@ -17,6 +17,7 @@ export class AuthService {
   readonly user = computed<UserInfo | null>(() => this.session()?.user ?? null);
   readonly isLoggedIn = computed(() => this.session() !== null);
   readonly isOwner = computed(() => this.user()?.roles.includes(Roles.Owner) ?? false);
+  readonly isPlatformAdmin = computed(() => this.user()?.roles.includes(Roles.PlatformAdmin) ?? false);
 
   get accessToken(): string | null {
     return this.session()?.accessToken ?? null;

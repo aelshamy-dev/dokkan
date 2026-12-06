@@ -6,12 +6,22 @@
 
 .toolbar {
   gap: 8px;
-  background: var(--mat-sys-primary);
-  color: var(--mat-sys-on-primary);
+  // Through the toolbar tokens, so the buttons on the bar follow the same (on-primary) colour.
+  --mat-toolbar-container-background-color: var(--mat-sys-primary);
+  --mat-toolbar-container-text-color: var(--mat-sys-on-primary);
+  --mat-icon-button-icon-color: var(--mat-sys-on-primary);
 }
 
 .brand {
-  font-weight: 700;
+  display: inline-flex;
+  text-decoration: none;
+  margin-inline-end: 8px;
+}
+
+// Separate the shop name from the logo, as in the horizontal logo.
+.tenant {
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid color-mix(in srgb, var(--mat-sys-on-primary) 30%, transparent);
 }
 
 .tenant {
@@ -25,6 +35,7 @@
 
 .container {
   flex: 1;
+  min-height: 0; // let the content area scroll instead of growing past the window
 }
 
 .sidenav {
@@ -33,6 +44,17 @@
 
 .content {
   padding: 24px;
+  box-sizing: border-box; // padding inside the 100% height, so the bottom of long pages is reachable
+}
+
+@media (max-width: 599px) {
+  .content {
+    padding: 16px;
+  }
+
+  .tenant {
+    display: none;
+  }
 }
 
 .active {

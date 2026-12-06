@@ -1,6 +1,11 @@
 # Dokkan: MVP Database Schema (approved 2026-11-28)
 
-> Foundation PR creates sections A and B (platform, identity, tenancy). Each later module adds its own tables from sections C to F in its own migration.
+> Migration `InitialFoundation` creates sections A and B (platform, identity, tenancy); migration `Modules` creates sections C to F.
+>
+> Small additions made while building the modules: `Products.ImportBatchId` (so a products import can be rolled back),
+> `SaleLines.Description` (item name at sale time; `ProductId` is optional for legacy contracts), `Sales.Notes`,
+> `Payments.VoidedAt`, `ImportBatches.FailureMessage`. The transaction log is a query over Sales + Payments + StockMovements
+> in `ReportService` rather than a SQL view.
 
 Conventions: every tenant table has `TenantId` (FK Tenants, indexed, global query filter).
 Auditable tables also have `CreatedAt, CreatedBy, UpdatedAt, UpdatedBy` (set by interceptor; UTC `datetime2`).
@@ -56,7 +61,7 @@ erDiagram
 | 10 | TenantSettings (1:1) | TenantId (PK), InsufficientStockMode (Block/Warn), DefaultRebateMethod, ContractPrefix, ReceiptPrefix, DefaultLanguage |
 | 11 | TenantSequences | TenantId + Name (PK: `Sale`, `Receipt`), NextValue |
 | 12 | TenantFeatures | TenantId + FeatureId (PK), IsEnabled, EnabledAt, DisabledAt |
-| 13 | TenantSubscriptions | Id, TenantId, PlanTierId, BillingCycle (Monthly/Annual), Status (Trial/PendingActivation/Active/Expired), TrialEndsAt, PeriodStart, PeriodEnd, ActiveCustomersAtQuote, BaseAmount, AddOnsAmount, DiscountPercent, DiscountAmount, TotalAmount, ConfirmedAt, ConfirmedByUserId, ActivatedAt, ActivatedByUserId, Notes |
+| 13 | TenantSubscriptions | Id, TenantId, PlanTierId, BillingCycle (Monthly/Annual), Status (Trial/PendingActivation/Active/Expired), TrialEndsAt, PeriodStart, PeriodEnd, ActiveCustomersAtQuote, BaseAmount, AddOnsAmount, DiscountPercent, DiscountAmount, TotalAmount, ConfirmedAt, ConfirmedByUserId, ActivatedAt, ActivatedByUserId, Notes, PaymentProofPath (transfer screenshot, required on confirm unless custom-priced), PaymentProofUploadedAt |
 | 14 | TenantSubscriptionLines | Id, TenantSubscriptionId, LineType (Tier/AddOn), FeatureId?, Description, MonthlyPrice, Months, Amount (frozen price snapshot) |
 
 ## C. Catalog & inventory

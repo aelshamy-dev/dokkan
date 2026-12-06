@@ -8,20 +8,19 @@ import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AuthService } from '../../core/auth/auth.service';
+import { Logo } from '../../shared/logo';
 import { LanguageService } from '../../core/i18n/language.service';
 
-/**
- * Minimal sign-up (tenant + owner + trial). The pricing page and plan confirmation
- * are added by the Subscription module.
- */
+/** Sign-up: creates the tenant + Owner on a free trial (all features on). Prices are on /pricing. */
 @Component({
   selector: 'app-register-page',
-  imports: [ReactiveFormsModule, RouterLink, MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule, TranslocoPipe],
+  imports: [ReactiveFormsModule, RouterLink, MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule, TranslocoPipe, Logo],
   template: `
     <button mat-button class="lang" (click)="language.toggle()">{{ 'app.language' | transloco }}</button>
+    <app-logo layout="stacked" [size]="72" />
     <mat-card appearance="outlined">
       <mat-card-header>
-        <mat-card-title>{{ 'app.name' | transloco }} · {{ 'auth.register' | transloco }}</mat-card-title>
+        <mat-card-title>{{ 'auth.register' | transloco }}</mat-card-title>
       </mat-card-header>
       <mat-card-content>
         <form [formGroup]="form" (ngSubmit)="submit()">
@@ -48,6 +47,7 @@ import { LanguageService } from '../../core/i18n/language.service';
           @if (error()) {
             <p class="error">{{ error() }}</p>
           }
+          <a mat-button routerLink="/pricing">{{ 'pricing.see' | transloco }}</a>
           <div class="actions">
             <a mat-button routerLink="/login">{{ 'auth.haveAccount' | transloco }} {{ 'auth.login' | transloco }}</a>
             <button mat-flat-button type="submit" [disabled]="form.invalid || busy()">{{ 'auth.register' | transloco }}</button>
