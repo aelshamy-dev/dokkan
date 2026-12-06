@@ -1,5 +1,5 @@
 {
-  "app": { "name": "Dokkan", "language": "العربية", "logout": "Log out" },
+  "app": { "name": "Daftar Qest", "language": "العربية", "logout": "Log out" },
   "nav": { "dashboard": "Dashboard", "inventory": "Inventory", "reports": "Profit & Reports" },
   "auth": {
     "login": "Log in",

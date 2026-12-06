@@ -1,4 +1,4 @@
-# MVP Scope (locked 2026-11-28)
+# Daftar Qest (دفتر قسط): MVP Scope (locked 2026-11-28)
 
 Multi-tenant SaaS for small Egyptian merchants: sell cash or on installments, track stock, collect installments, see profit.
 Scope is locked. Anything new goes to "After MVP" at the bottom.

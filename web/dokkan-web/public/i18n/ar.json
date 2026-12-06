@@ -1,5 +1,5 @@
 {
-  "app": { "name": "دكان", "language": "English", "logout": "تسجيل الخروج" },
+  "app": { "name": "دفتر قسط", "language": "English", "logout": "تسجيل الخروج" },
   "nav": { "dashboard": "الرئيسية", "inventory": "المخزون", "reports": "الأرباح والتقارير" },
   "auth": {
     "login": "تسجيل الدخول",
