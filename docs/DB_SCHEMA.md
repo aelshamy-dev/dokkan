@@ -1,4 +1,6 @@
-# Dokkan: MVP Database Schema (proposal, pending approval)
+# Daftar Qest (دفتر قسط): MVP Database Schema (approved 2026-11-28)
+
+> Foundation PR creates sections A and B (platform, identity, tenancy). Each later module adds its own tables from sections C to F in its own migration.
 
 Conventions: every tenant table has `TenantId` (FK Tenants, indexed, global query filter).
 Auditable tables also have `CreatedAt, CreatedBy, UpdatedAt, UpdatedBy` (set by interceptor; UTC `datetime2`).

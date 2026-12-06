@@ -1,0 +1,18 @@
+{
+  "app": { "name": "Daftar Qest", "language": "العربية", "logout": "Log out" },
+  "nav": { "dashboard": "Dashboard", "inventory": "Inventory", "reports": "Profit & Reports" },
+  "auth": {
+    "login": "Log in",
+    "register": "Create account",
+    "businessName": "Shop name",
+    "ownerName": "Owner name",
+    "email": "Email",
+    "phone": "Mobile",
+    "password": "Password",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "failed": "Invalid email or password",
+    "required": "Required"
+  },
+  "dashboard": { "welcome": "Welcome {{name}}", "tenant": "Shop: {{tenant}}", "comingSoon": "The dashboard is built in a later step." }
+}

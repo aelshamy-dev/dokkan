@@ -1,0 +1,18 @@
+{
+  "app": { "name": "دفتر قسط", "language": "English", "logout": "تسجيل الخروج" },
+  "nav": { "dashboard": "الرئيسية", "inventory": "المخزون", "reports": "الأرباح والتقارير" },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "businessName": "اسم المحل",
+    "ownerName": "اسم المالك",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الموبايل",
+    "password": "كلمة المرور",
+    "noAccount": "معندكش حساب؟",
+    "haveAccount": "عندك حساب؟",
+    "failed": "البيانات غير صحيحة",
+    "required": "مطلوب"
+  },
+  "dashboard": { "welcome": "أهلاً {{name}}", "tenant": "المحل: {{tenant}}", "comingSoon": "لوحة التحكم هتتبني في المرحلة الجاية." }
+}
